@@ -62,7 +62,10 @@
 
     # --- editors / terminal --------------------------------------------------
     neovim
-    gnumake                     # Neovim config needs
+    gnumake                  # Neovim config needs
+    gcc
+    python3
+
     vscode-fhs               # the -fhs variant. Plain `vscode` fights nix-ld.
     helix
     ghostty
