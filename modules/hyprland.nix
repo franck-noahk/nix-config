@@ -24,6 +24,7 @@
     wl-clipboard
     brightnessctl
     playerctl
+    networkmanagerapplet  # nm-connection-editor, used by waybar's network module on-click
   ];
 
 

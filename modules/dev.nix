@@ -65,6 +65,7 @@
     gnumake                  # Neovim config needs
     gcc
     python3
+    tree-sitter
 
     vscode-fhs               # the -fhs variant. Plain `vscode` fights nix-ld.
     helix
