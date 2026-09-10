@@ -1,0 +1,38 @@
+/*
+ * Rose Pine — ported from Omarchy (omacom/omarchy, themes/rose-pine).
+ * Generated from colors.toml. Activate with scripts/theme-switch.sh rose-pine.
+ */
+
+@define-color base       #faf4ed;
+@define-color mantle      #ede7e1;
+@define-color crust       #e1dbd5;
+
+@define-color surface0    #f2e9e1;
+@define-color surface1    #cecacd;
+@define-color surface2    #dfdad9;
+
+@define-color overlay0    #9893a5;
+@define-color overlay1    #6e6a86;
+@define-color overlay2    #625e80;
+
+@define-color text        #575279;
+@define-color subtext0    #6e6a86;
+@define-color subtext1    #625e80;
+
+@define-color rosewater   #81626d;
+@define-color flamingo    #a26e92;
+@define-color pink        #7f6e9b;
+@define-color mauve       #907aa9;
+@define-color red         #b4637a;
+@define-color maroon      #a76b8a;
+@define-color peach       #cf8057;
+@define-color yellow      #ea9d34;
+@define-color green       #286983;
+@define-color teal        #d7827e;
+@define-color sky         #b1747c;
+@define-color sapphire    #8a8d92;
+@define-color blue        #56949f;
+@define-color lavender    #6a8ba2;
+
+@define-color background  rgba(237, 231, 225, 0.94);
+@define-color foreground  @text;

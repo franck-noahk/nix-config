@@ -1,0 +1,38 @@
+/*
+ * Catppuccin Latte — ported from Omarchy (omacom/omarchy, themes/catppuccin-latte).
+ * Generated from colors.toml. Activate with scripts/theme-switch.sh catppuccin-latte.
+ */
+
+@define-color base       #eff1f5;
+@define-color mantle      #e3e4e8;
+@define-color crust       #d7d8dc;
+
+@define-color surface0    #dce0e8;
+@define-color surface1    #acb0be;
+@define-color surface2    #ccd0da;
+
+@define-color overlay0    #9ca0b0;
+@define-color overlay1    #5c5f77;
+@define-color overlay2    #545770;
+
+@define-color text        #4c4f69;
+@define-color subtext0    #5c5f77;
+@define-color subtext1    #545770;
+
+@define-color rosewater   #7d4f53;
+@define-color flamingo    #de4282;
+@define-color pink        #bb6aae;
+@define-color mauve       #ea76cb;
+@define-color red         #d20f39;
+@define-color maroon      #da336c;
+@define-color peach       #d84e2b;
+@define-color yellow      #df8e1d;
+@define-color green       #40a02b;
+@define-color teal        #179299;
+@define-color sky         #277e8b;
+@define-color sapphire    #1b78d0;
+@define-color blue        #1e66f5;
+@define-color lavender    #656ce6;
+
+@define-color background  rgba(227, 228, 232, 0.94);
+@define-color foreground  @text;

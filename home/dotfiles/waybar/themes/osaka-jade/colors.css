@@ -1,0 +1,38 @@
+/*
+ * Osaka Jade — ported from Omarchy (omacom/omarchy, themes/osaka-jade).
+ * Generated from colors.toml. Activate with scripts/theme-switch.sh osaka-jade.
+ */
+
+@define-color base       #111c18;
+@define-color mantle      #0c1512;
+@define-color crust       #090f0d;
+
+@define-color surface0    #23372B;
+@define-color surface1    #53685B;
+@define-color surface2    #32473B;
+
+@define-color overlay0    #81B8A8;
+@define-color overlay1    #D6D5BC;
+@define-color overlay2    #e6deb7;
+
+@define-color text        #C1C497;
+@define-color subtext0    #D6D5BC;
+@define-color subtext1    #ccccaa;
+
+@define-color rosewater   #b0976d;
+@define-color flamingo    #e85e70;
+@define-color pink        #75bbb3;
+@define-color mauve       #D2689C;
+@define-color red         #FF5345;
+@define-color maroon      #db9f9c;
+@define-color peach       #a2734b;
+@define-color yellow      #459451;
+@define-color green       #549e6a;
+@define-color teal        #2DD5B7;
+@define-color sky         #8CD3CB;
+@define-color sapphire    #79d4c5;
+@define-color blue        #509475;
+@define-color lavender    #b9aebd;
+
+@define-color background  rgba(12, 21, 18, 0.9);
+@define-color foreground  @text;

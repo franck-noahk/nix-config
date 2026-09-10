@@ -1,0 +1,38 @@
+/*
+ * Last Horizon — ported from Omarchy (omacom/omarchy, themes/last-horizon).
+ * Generated from colors.toml. Activate with scripts/theme-switch.sh last-horizon.
+ */
+
+@define-color base       #0c0b0c;
+@define-color mantle      #090809;
+@define-color crust       #060606;
+
+@define-color surface0    #0c0b0c;
+@define-color surface1    #584e51;
+@define-color surface2    #584e51;
+
+@define-color overlay0    #584e51;
+@define-color overlay1    #cfd3cd;
+@define-color overlay2    #d8d8d4;
+
+@define-color text        #FAFCFB;
+@define-color subtext0    #cfd3cd;
+@define-color subtext1    #e4e8e4;
+
+@define-color rosewater   #d4c4c0;
+@define-color flamingo    #c4b2ae;
+@define-color pink        #d4e3ea;
+@define-color mauve       #c4d8e2;
+@define-color red         #c38b7b;
+@define-color maroon      #c3a69f;
+@define-color peach       #b59790;
+@define-color yellow      #6B5E73;
+@define-color green       #87a9b0;
+@define-color teal        #a5a0b6;
+@define-color sky         #bebccb;
+@define-color sapphire    #af9b9f;
+@define-color blue        #b59790;
+@define-color lavender    #baaead;
+
+@define-color background  rgba(9, 8, 9, 0.9);
+@define-color foreground  @text;

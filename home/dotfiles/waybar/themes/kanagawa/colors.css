@@ -1,0 +1,38 @@
+/*
+ * Kanagawa — ported from Omarchy (omacom/omarchy, themes/kanagawa).
+ * Generated from colors.toml. Activate with scripts/theme-switch.sh kanagawa.
+ */
+
+@define-color base       #1f1f28;
+@define-color mantle      #17171e;
+@define-color crust       #111116;
+
+@define-color surface0    #223249;
+@define-color surface1    #54546D;
+@define-color surface2    #363646;
+
+@define-color overlay0    #727169;
+@define-color overlay1    #c8c093;
+@define-color overlay2    #d2cca6;
+
+@define-color text        #dcd7ba;
+@define-color subtext0    #c8c093;
+@define-color subtext1    #d2cca6;
+
+@define-color rosewater   #cd9f84;
+@define-color flamingo    #ac607e;
+@define-color pink        #938aa9;
+@define-color mauve       #957fb8;
+@define-color red         #c34043;
+@define-color maroon      #e82424;
+@define-color peach       #c17158;
+@define-color yellow      #c0a36e;
+@define-color green       #76946a;
+@define-color teal        #6a9589;
+@define-color sky         #7aa89f;
+@define-color sapphire    #77a8b0;
+@define-color blue        #dcd7ba;
+@define-color lavender    #87a1c4;
+
+@define-color background  rgba(23, 23, 30, 0.9);
+@define-color foreground  @text;

@@ -1,0 +1,38 @@
+/*
+ * Lumon — ported from Omarchy (omacom/omarchy, themes/lumon).
+ * Generated from colors.toml. Activate with scripts/theme-switch.sh lumon.
+ */
+
+@define-color base       #16242d;
+@define-color mantle      #101b21;
+@define-color crust       #0b1216;
+
+@define-color surface0    #1b2d40;
+@define-color surface1    #304860;
+@define-color surface2    #243d56;
+
+@define-color overlay0    #4d86b0;
+@define-color overlay1    #d6e2ee;
+@define-color overlay2    #e4eff6;
+
+@define-color text        #d6e2ee;
+@define-color subtext0    #d6e2ee;
+@define-color subtext1    #d6e2ee;
+
+@define-color rosewater   #add4ec;
+@define-color flamingo    #6ca8ce;
+@define-color pink        #b1d8ee;
+@define-color mauve       #8bc9eb;
+@define-color red         #4d86b0;
+@define-color maroon      #73a6cb;
+@define-color peach       #8bc9eb;
+@define-color yellow      #6fa4c9;
+@define-color green       #5e95bc;
+@define-color teal        #b4e4f6;
+@define-color sky         #d1eef8;
+@define-color sapphire    #d9f2fb;
+@define-color blue        #8bc9eb;
+@define-color lavender    #ceeaf8;
+
+@define-color background  rgba(16, 27, 33, 0.9);
+@define-color foreground  @text;

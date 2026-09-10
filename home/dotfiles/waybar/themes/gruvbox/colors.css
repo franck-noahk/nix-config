@@ -1,0 +1,38 @@
+/*
+ * Gruvbox — ported from Omarchy (omacom/omarchy, themes/gruvbox).
+ * Generated from colors.toml. Activate with scripts/theme-switch.sh gruvbox.
+ */
+
+@define-color base       #282828;
+@define-color mantle      #1e1e1e;
+@define-color crust       #161616;
+
+@define-color surface0    #3c3836;
+@define-color surface1    #665c54;
+@define-color surface2    #504945;
+
+@define-color overlay0    #7c6f64;
+@define-color overlay1    #bdae93;
+@define-color overlay2    #c8b696;
+
+@define-color text        #d4be98;
+@define-color subtext0    #bdae93;
+@define-color subtext1    #c8b696;
+
+@define-color rosewater   #dba077;
+@define-color flamingo    #de787e;
+@define-color pink        #d3979a;
+@define-color mauve       #d3869b;
+@define-color red         #ea6962;
+@define-color maroon      #e27376;
+@define-color peach       #e1875c;
+@define-color yellow      #d8a657;
+@define-color green       #a9b665;
+@define-color teal        #89b482;
+@define-color sky         #a0b789;
+@define-color sapphire    #82b096;
+@define-color blue        #7daea3;
+@define-color lavender    #9ba0a0;
+
+@define-color background  rgba(30, 30, 30, 0.9);
+@define-color foreground  @text;

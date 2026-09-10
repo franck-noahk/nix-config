@@ -1,0 +1,38 @@
+/*
+ * Vantablack — ported from Omarchy (omacom/omarchy, themes/vantablack).
+ * Generated from colors.toml. Activate with scripts/theme-switch.sh vantablack.
+ */
+
+@define-color base       #000000;
+@define-color mantle      #090909;
+@define-color crust       #070707;
+
+@define-color surface0    #1a1a1a;
+@define-color surface1    #7a7a7a;
+@define-color surface2    #1a1a1a;
+
+@define-color overlay0    #505050;
+@define-color overlay1    #ececec;
+@define-color overlay2    #f6f6f6;
+
+@define-color text        #ffffff;
+@define-color subtext0    #ececec;
+@define-color subtext1    #f6f6f6;
+
+@define-color rosewater   #d8d8d8;
+@define-color flamingo    #a0a0a0;
+@define-color pink        #b9b9b9;
+@define-color mauve       #9b9b9b;
+@define-color red         #a4a4a4;
+@define-color maroon      #a1a1a1;
+@define-color peach       #b9b9b9;
+@define-color yellow      #cecece;
+@define-color green       #b6b6b6;
+@define-color teal        #b0b0b0;
+@define-color sky         #c8c8c8;
+@define-color sapphire    #9b9b9b;
+@define-color blue        #8d8d8d;
+@define-color lavender    #929292;
+
+@define-color background  rgba(9, 9, 9, 0.9);
+@define-color foreground  @text;

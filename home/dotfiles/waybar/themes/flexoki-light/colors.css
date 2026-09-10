@@ -1,0 +1,38 @@
+/*
+ * Flexoki Light — ported from Omarchy (omacom/omarchy, themes/flexoki-light).
+ * Generated from colors.toml. Activate with scripts/theme-switch.sh flexoki-light.
+ */
+
+@define-color base       #FFFCF0;
+@define-color mantle      #f2efe4;
+@define-color crust       #e5e2d8;
+
+@define-color surface0    #E6E4D9;
+@define-color surface1    #B7B5AC;
+@define-color surface2    #CECDC3;
+
+@define-color overlay0    #878580;
+@define-color overlay1    #403E3C;
+@define-color overlay2    #282626;
+
+@define-color text        #100F0F;
+@define-color subtext0    #403E3C;
+@define-color subtext1    #282626;
+
+@define-color rosewater   #533319;
+@define-color flamingo    #d0556c;
+@define-color pink        #95466e;
+@define-color mauve       #CE5D97;
+@define-color red         #D14D41;
+@define-color maroon      #d0535f;
+@define-color peach       #d0772b;
+@define-color yellow      #D0A215;
+@define-color green       #879A39;
+@define-color teal        #3AA99F;
+@define-color sky         #2d7b74;
+@define-color sapphire    #3f93b2;
+@define-color blue        #205EA6;
+@define-color lavender    #7477b0;
+
+@define-color background  rgba(242, 239, 228, 0.94);
+@define-color foreground  @text;

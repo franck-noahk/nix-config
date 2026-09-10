@@ -1,0 +1,73 @@
+/* Follows whatever waybar theme is active — same palette, same rounded/flat
+ * language as the bar. Switch themes with ~/.config/waybar/scripts/theme-switch.sh
+ * and this repaints along with it. */
+@import url("file:///home/liam/.config/waybar/colors.css");
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 15px;
+}
+
+#window {
+  background: @mantle;
+  color: @text;
+  border: 1px solid @surface0;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+}
+
+#outer-box {
+  margin: 14px;
+}
+
+#input {
+  background: @surface0;
+  color: @text;
+  border: 1px solid @surface1;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  caret-color: @mauve;
+}
+
+#input:focus {
+  border: 1px solid @mauve;
+}
+
+#scroll {
+  margin: 0;
+}
+
+#inner-box {
+  background: transparent;
+}
+
+#entry {
+  padding: 7px 10px;
+  margin: 2px 0;
+  border-radius: 10px;
+  background: transparent;
+}
+
+#entry image {
+  margin-right: 10px;
+  -gtk-icon-effect: none;
+}
+
+#entry:selected {
+  background: @surface0;
+  border: 1px solid @mauve;
+}
+
+#entry:hover {
+  background: @surface0;
+}
+
+#text {
+  color: @text;
+}
+
+#entry:selected #text {
+  color: @mauve;
+  font-weight: 600;
+}

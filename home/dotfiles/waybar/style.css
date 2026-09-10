@@ -1,0 +1,220 @@
+@import "colors.css";
+
+/* Omarchy-inspired: flat, icon-first, no pill backgrounds — colored
+   accents per module instead of boxes to keep the bar quiet at a glance. */
+
+* {
+  font-family: "JetBrainsMono Nerd Font";
+  font-size: 16px;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar {
+  background: @background;
+  color: @foreground;
+  border: 1px solid @surface0;
+  border-radius: 14px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.modules-left {
+  margin-left: 8px;
+}
+
+.modules-right {
+  margin-right: 12px;
+}
+
+/* launcher */
+
+#custom-launcher {
+  color: @mauve;
+  font-size: 20px;
+  padding: 0 12px 0 8px;
+}
+
+#custom-launcher:hover {
+  color: @lavender;
+}
+
+/* workspaces */
+
+#workspaces {
+  margin: 0 6px;
+}
+
+#workspaces button {
+  all: unset;
+  padding: 0 9px;
+  margin: 0 1px;
+  min-width: 12px;
+  color: @overlay1;
+  font-weight: 600;
+}
+
+#workspaces button.empty {
+  opacity: 0.45;
+}
+
+#workspaces button.active {
+  color: @mauve;
+  font-size: 18px;
+}
+
+#workspaces button.urgent {
+  color: @red;
+}
+
+#workspaces button:hover {
+  color: @text;
+}
+
+#window {
+  color: @subtext0;
+  font-style: italic;
+  padding: 0 12px;
+}
+
+/* clock */
+
+#clock {
+  color: @text;
+  font-weight: 600;
+  padding: 0 14px;
+}
+
+/* right-hand modules: icon-only, colored by category, tooltip carries detail */
+
+#idle_inhibitor,
+#network,
+#bluetooth,
+#pulseaudio,
+#cpu,
+#memory,
+#temperature {
+  padding: 0 10px;
+}
+
+#idle_inhibitor {
+  color: @overlay1;
+}
+
+#idle_inhibitor.activated {
+  color: @yellow;
+}
+
+#cpu {
+  color: @teal;
+}
+
+#memory {
+  color: @mauve;
+}
+
+#temperature {
+  color: @sky;
+}
+
+#temperature.warning {
+  color: @peach;
+}
+
+#temperature.critical {
+  color: @red;
+}
+
+#network {
+  color: @blue;
+}
+
+#network.ethernet {
+  color: @green;
+}
+
+#network.disconnected {
+  color: @overlay0;
+}
+
+#bluetooth {
+  color: @sapphire;
+}
+
+#bluetooth.off,
+#bluetooth.disabled {
+  color: @overlay0;
+}
+
+#pulseaudio {
+  color: @yellow;
+}
+
+#pulseaudio.muted {
+  color: @overlay0;
+}
+
+/* battery */
+
+#battery {
+  color: @green;
+  padding: 0 12px 0 10px;
+}
+
+#battery.charging {
+  color: @teal;
+}
+
+#battery.warning:not(.charging) {
+  color: @peach;
+}
+
+#battery.critical:not(.charging) {
+  color: @red;
+  animation: blink 1.4s linear infinite alternate;
+}
+
+@keyframes blink {
+  to {
+    opacity: 0.4;
+  }
+}
+
+/* tray */
+
+#tray {
+  padding: 0 10px;
+}
+
+#tray > .passive {
+  -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+  -gtk-icon-effect: highlight;
+}
+
+/* power */
+
+#custom-power {
+  color: @red;
+  font-size: 18px;
+  padding: 0 12px 0 10px;
+}
+
+#custom-power:hover {
+  color: @maroon;
+}
+
+/* tooltips */
+
+tooltip {
+  background: @mantle;
+  border: 1px solid @surface1;
+  border-radius: 10px;
+  padding: 6px;
+}
+
+tooltip label {
+  color: @text;
+}

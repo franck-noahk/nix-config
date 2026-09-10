@@ -1,0 +1,38 @@
+/*
+ * Retro 82 — ported from Omarchy (omacom/omarchy, themes/retro-82).
+ * Generated from colors.toml. Activate with scripts/theme-switch.sh retro-82.
+ */
+
+@define-color base       #05182e;
+@define-color mantle      #031222;
+@define-color crust       #020c17;
+
+@define-color surface0    #0a2540;
+@define-color surface1    #2a6b78;
+@define-color surface2    #134e5a;
+
+@define-color overlay0    #3f8f8a;
+@define-color overlay1    #a7c9c6;
+@define-color overlay2    #ced2b9;
+
+@define-color text        #f6dcac;
+@define-color subtext0    #a7c9c6;
+@define-color subtext1    #ced2b9;
+
+@define-color rosewater   #f8c087;
+@define-color flamingo    #9c7258;
+@define-color pink        #76a694;
+@define-color mauve       #3f8f8a;
+@define-color red         #f85525;
+@define-color maroon      #b76948;
+@define-color peach       #faa968;
+@define-color yellow      #e97b3c;
+@define-color green       #028391;
+@define-color teal        #8cbfb8;
+@define-color sky         #acc8b4;
+@define-color sapphire    #ceb288;
+@define-color blue        #faa968;
+@define-color lavender    #b9a074;
+
+@define-color background  rgba(3, 18, 34, 0.9);
+@define-color foreground  @text;

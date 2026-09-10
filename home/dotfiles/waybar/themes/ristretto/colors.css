@@ -1,0 +1,38 @@
+/*
+ * Ristretto — ported from Omarchy (omacom/omarchy, themes/ristretto).
+ * Generated from colors.toml. Activate with scripts/theme-switch.sh ristretto.
+ */
+
+@define-color base       #2c2525;
+@define-color mantle      #211b1b;
+@define-color crust       #181414;
+
+@define-color surface0    #3d2f2a;
+@define-color surface1    #72696a;
+@define-color surface2    #403e41;
+
+@define-color overlay0    #72696a;
+@define-color overlay1    #c3b7b8;
+@define-color overlay2    #d4c8ca;
+
+@define-color text        #e6d9db;
+@define-color subtext0    #c3b7b8;
+@define-color subtext1    #d4c8ca;
+
+@define-color rosewater   #f2b6a4;
+@define-color flamingo    #d288b7;
+@define-color pink        #bebffd;
+@define-color mauve       #a8a9eb;
+@define-color red         #fd6883;
+@define-color maroon      #ff8297;
+@define-color peach       #fb9a77;
+@define-color yellow      #f9cc6c;
+@define-color green       #adda78;
+@define-color teal        #85dacc;
+@define-color sky         #9bf1e1;
+@define-color sapphire    #cabba3;
+@define-color blue        #f38d70;
+@define-color lavender    #dca8ab;
+
+@define-color background  rgba(33, 27, 27, 0.9);
+@define-color foreground  @text;

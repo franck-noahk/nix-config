@@ -1,0 +1,38 @@
+/*
+ * Miasma — ported from Omarchy (omacom/omarchy, themes/miasma).
+ * Generated from colors.toml. Activate with scripts/theme-switch.sh miasma.
+ */
+
+@define-color base       #222222;
+@define-color mantle      #191919;
+@define-color crust       #121212;
+
+@define-color surface0    #2c2c2c;
+@define-color surface1    #666666;
+@define-color surface2    #383838;
+
+@define-color overlay0    #555555;
+@define-color overlay1    #8a8a7e;
+@define-color overlay2    #a6a697;
+
+@define-color text        #c2c2b0;
+@define-color subtext0    #8a8a7e;
+@define-color subtext1    #a6a697;
+
+@define-color rosewater   #a58d74;
+@define-color flamingo    #926743;
+@define-color pink        #bd8e64;
+@define-color mauve       #bb7744;
+@define-color red         #685742;
+@define-color maroon      #856243;
+@define-color peach       #8d6242;
+@define-color yellow      #b36d43;
+@define-color green       #5f875f;
+@define-color teal        #c9a554;
+@define-color sky         #c7ae70;
+@define-color sapphire    #98904f;
+@define-color blue        #78824b;
+@define-color lavender    #8f7e49;
+
+@define-color background  rgba(25, 25, 25, 0.9);
+@define-color foreground  @text;

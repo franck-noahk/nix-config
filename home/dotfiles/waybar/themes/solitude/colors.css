@@ -1,0 +1,38 @@
+/*
+ * Solitude — ported from Omarchy (omacom/omarchy, themes/solitude).
+ * Generated from colors.toml. Activate with scripts/theme-switch.sh solitude.
+ */
+
+@define-color base       #101315;
+@define-color mantle      #0c0e10;
+@define-color crust       #080a0b;
+
+@define-color surface0    #101315;
+@define-color surface1    #4b4e55;
+@define-color surface2    #343d41;
+
+@define-color overlay0    #4b4e55;
+@define-color overlay1    #cbc2be;
+@define-color overlay2    #b8b8b9;
+
+@define-color text        #cacccc;
+@define-color subtext0    #cbc2be;
+@define-color subtext1    #cac7c5;
+
+@define-color rosewater   #9da3a6;
+@define-color flamingo    #828687;
+@define-color pink        #9a9a9a;
+@define-color mauve       #aeaeae;
+@define-color red         #565d60;
+@define-color maroon      #de6145;
+@define-color peach       #798186;
+@define-color yellow      #d9dbdc;
+@define-color green       #9fa5a9;
+@define-color teal        #707070;
+@define-color sky         #8b8c8c;
+@define-color sapphire    #65686b;
+@define-color blue        #798186;
+@define-color lavender    #797d80;
+
+@define-color background  rgba(12, 14, 16, 0.9);
+@define-color foreground  @text;

@@ -1,0 +1,38 @@
+/*
+ * White — ported from Omarchy (omacom/omarchy, themes/white).
+ * Generated from colors.toml. Activate with scripts/theme-switch.sh white.
+ */
+
+@define-color base       #ffffff;
+@define-color mantle      #f5f5f5;
+@define-color crust       #e8e8e8;
+
+@define-color surface0    #c0c0c0;
+@define-color surface1    #808080;
+@define-color surface2    #c0c0c0;
+
+@define-color overlay0    #c0c0c0;
+@define-color overlay1    #000000;
+@define-color overlay2    #000000;
+
+@define-color text        #000000;
+@define-color subtext0    #000000;
+@define-color subtext1    #000000;
+
+@define-color rosewater   #262626;
+@define-color flamingo    #2c2c2c;
+@define-color pink        #202020;
+@define-color mauve       #2e2e2e;
+@define-color red         #2a2a2a;
+@define-color maroon      #2b2b2b;
+@define-color peach       #6e6e6e;
+@define-color yellow      #4a4a4a;
+@define-color green       #3a3a3a;
+@define-color teal        #3e3e3e;
+@define-color sky         #2b2b2b;
+@define-color sapphire    #282828;
+@define-color blue        #6e6e6e;
+@define-color lavender    #212121;
+
+@define-color background  rgba(245, 245, 245, 0.94);
+@define-color foreground  @text;
