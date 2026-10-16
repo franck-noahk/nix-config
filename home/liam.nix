@@ -240,6 +240,8 @@
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/home/dotfiles/wofi";
   xdg.configFile."hypr/hyprland.conf".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/home/dotfiles/hypr/hyprland.conf";
+  xdg.configFile."mako".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/home/dotfiles/mako";
 
   # hyprpaper.conf isn't repo-tracked (see above), which means a brand new
   # machine has none at all and hyprpaper starts with nothing to show. Seed
