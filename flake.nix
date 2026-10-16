@@ -56,6 +56,7 @@
           ./modules/dev.nix
           ./modules/gaming.nix
           ./modules/hyprland.nix   # <- Day 5. Uncomment when you're ready.
+          ./modules/school.nix
           # ./modules/nvidia.nix     # <- Only if your XPS has a discrete GPU.
 
           { nixpkgs.overlays = [ overlay-unstable ]; }

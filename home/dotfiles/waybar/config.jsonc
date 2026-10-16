@@ -119,7 +119,7 @@
     },
 
     "pulseaudio": {
-        "format": "{icon}",
+        "format": "{volume}% {icon}",
         "format-muted": "",
         "format-icons": {
             "headphone": "",

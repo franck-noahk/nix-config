@@ -17,6 +17,7 @@
     waybar          # status bar
     wofi            # launcher
     mako            # notifications
+    libnotify       # notify-send, used by volume-notify.sh
     hyprpaper       # wallpaper
     hyprlock        # screen lock
     hypridle        # idle daemon
@@ -34,4 +35,11 @@
   };
 
   security.polkit.enable = true;
+
+  # Screen-share portal for Hyprland (GNOME's portal in desktop.nix doesn't
+  # cover this session). Needed for Teams calls — see modules/school.nix.
+  xdg.portal = {
+    enable = true;
+    extraPortals = [ pkgs.xdg-desktop-portal-hyprland ];
+  };
 } 
