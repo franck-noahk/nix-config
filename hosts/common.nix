@@ -4,9 +4,7 @@
 {
   programs.firefox.enable = true;
 
-  # environment.systemPackages = with pkgs; [
-  #   ripgrep
-  #   fd
-  #   jq
-  # ];
+  environment.systemPackages = with pkgs; [
+    obsidian
+  ];
 }

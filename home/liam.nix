@@ -263,4 +263,38 @@ wallpaper {
 EOF
     fi
   '';
+
+  # ---------------------------------------------------------------------------
+  # GTK theming — Catppuccin Mocha (mauve accent), matching the cursor theme
+  # above and the rest of the rice. This is what makes Nemo (mod+E) look like
+  # it belongs next to waybar/wofi instead of stock Adwaita.
+  #
+  # Nautilus deliberately isn't themed this way: it's libadwaita, which
+  # ignores gtk-theme entirely (only light/dark + accent color apply), so a
+  # real Catppuccin skin only works on GTK3 apps like Nemo.
+  # ---------------------------------------------------------------------------
+  gtk = {
+    enable = true;
+    theme = {
+      name = "catppuccin-mocha-mauve-standard";
+      package = pkgs.catppuccin-gtk.override {
+        accents = [ "mauve" ];
+        variant = "mocha";
+        size = "standard";
+      };
+    };
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = pkgs.catppuccin-papirus-folders.override {
+        flavor = "mocha";
+        accent = "mauve";
+      };
+    };
+    cursorTheme = {
+      name = "catppuccin-mocha-dark-cursors";
+      package = pkgs.catppuccin-cursors.mochaDark;
+    };
+    gtk3.extraConfig.gtk-application-prefer-dark-theme = true;
+    gtk4.extraConfig.gtk-application-prefer-dark-theme = true;
+  };
 }

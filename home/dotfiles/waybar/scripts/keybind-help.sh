@@ -5,7 +5,7 @@
 
 HYPR_CONF="$HOME/.config/hypr/hyprland.conf"
 
-python3 - "$HYPR_CONF" <<'PYEOF' | wofi --dmenu --prompt "Keybinds" --width 640 --lines 22 --cache-file /dev/null >/dev/null
+python3 - "$HYPR_CONF" <<'PYEOF' | wofi --dmenu --prompt "Keybinds" --width 640 --lines 14 --cache-file /dev/null >/dev/null
 import re, sys
 from xml.sax.saxutils import escape
 
