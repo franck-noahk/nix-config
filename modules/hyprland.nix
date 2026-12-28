@@ -18,6 +18,7 @@
     wofi            # launcher
     mako            # notifications
     libnotify       # notify-send, used by volume-notify.sh
+    nemo            # file manager, bound to mod+E in hyprland.conf
     hyprpaper       # wallpaper
     hyprlock        # screen lock
     hypridle        # idle daemon
