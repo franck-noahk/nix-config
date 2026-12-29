@@ -15,7 +15,7 @@ imports = [../common.nix];
   boot.loader.systemd-boot.configurationLimit = 20; # keep 20 rollback targets
   boot.loader.efi.canTouchEfiVariables = true;
 
-  # Newer kernel than 26.05 ships by default. Modern XPS hardware wants it.
+  # Newer kernel than 26.11 ships by default. Modern XPS hardware wants it.
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   networking.hostName = "xps";

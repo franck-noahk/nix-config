@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-A single-machine NixOS 26.05 flake (`nixosConfigurations.xps`, x86_64-linux, user `liam`) with home-manager built in as a NixOS module. On the target machine the repo lives at `~/nixos`, and some config depends on that path (see Dotfiles).
+A single-machine NixOS 26.11 flake (`nixosConfigurations.xps`, x86_64-linux, user `liam`) with home-manager built in as a NixOS module. On the target machine the repo lives at `~/nixos`, and some config depends on that path (see Dotfiles).
 
 ## Commands
 
@@ -30,7 +30,7 @@ nixpkgs-fmt <file>                               # formatter installed by module
 
 Package sources:
 
-- `pkgs.<name>`: the stable 26.05 pin. This is the default.
+- `pkgs.<name>`: the stable 26.11 pin. This is the default.
 - `pkgs.unstable.<name>`: nixpkgs-unstable, through an overlay in `flake.nix`.
 - `inputs.llm-agents.packages.<system>`: AI CLIs (claude-code, codex, etc.), used in `modules/dev.nix` with numtide's binary cache. The input intentionally has no `nixpkgs.follows`; adding one would change the builds and miss that cache.
 

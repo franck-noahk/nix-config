@@ -12,24 +12,28 @@
   # ---------------------------------------------------------------------------
   programs.git = {
     enable = true;
-    userName = "Liam";
-    userEmail = "liam@example.invalid";
-    delta.enable = true;
-    extraConfig = {
+    settings = {
+      user.name = "Liam";
+      user.email = "liam@example.invalid";
       init.defaultBranch = "main";
       pull.rebase = true;
       push.autoSetupRemote = true;
       rebase.autosquash = true;
       diff.algorithm = "histogram";
       merge.conflictstyle = "zdiff3";
+      alias = {
+        s = "status -sb";
+        lg = "log --oneline --graph --decorate --all -20";
+        undo = "reset --soft HEAD~1";
+        a = "add";
+        cat = "bat";
+      };
     };
-    aliases = {
-      s = "status -sb";
-      lg = "log --oneline --graph --decorate --all -20";
-      undo = "reset --soft HEAD~1";
-      a = "add";
-      cat = "bat";
-    };
+  };
+
+  programs.delta = {
+    enable = true;
+    enableGitIntegration = true;
   };
 
   # ---------------------------------------------------------------------------
