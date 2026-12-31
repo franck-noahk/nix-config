@@ -1,18 +1,23 @@
 #!/usr/bin/env bash
 # Boot a NixOS system closure as a container and check that it comes up clean.
 #
-# usage: boot-container.sh <system closure>, e.g. "$(readlink -f result)"
+# usage: boot-container.sh <system closure> [program...]
+#   e.g. boot-container.sh "$(readlink -f result)" steam gamemoderun
+#
+# Each program must be on the system's PATH.
 #
 # The host's Nix store is mounted into an otherwise empty image, so there is no
 # need to pack 20+ GB into an image first. home-manager's activation runs Nix, so
 # the container also gets a throwaway writable layer over the store and a Nix
 # database listing the closure. STORE_MOUNT overrides the store mount.
 #
-# GIT_USER_EMAIL is written to liam's git identity file, as you would do on the
-# laptop, and git must then report it. Its value is never printed.
+# On machines with liam's home-manager config, GIT_USER_EMAIL is written to the
+# git identity file, as you would do on the laptop, and git must then report it.
+# Its value is never printed.
 set -euo pipefail
 
 system=$1
+shift
 store_mount=${STORE_MOUNT:-type=bind,source=/nix/store,target=/nix/store,readonly}
 name=nixos-boot-test-$$
 registration=$(mktemp)
@@ -88,6 +93,14 @@ if [ "$state" != running ]; then
 fi
 
 echo "OK: $(basename "$system") booted with no failed units"
+
+for program in "$@"; do
+  in_container test -x "$system/sw/bin/$program" || fail "$program is not installed"
+  echo "OK: $program is installed"
+done
+
+# Machines without liam's home-manager config have no git identity to check.
+in_container test -e /etc/systemd/system/home-manager-liam.service || exit 0
 
 # shellcheck disable=SC2016
 docker exec -u liam -e HOME=/home/liam -e GIT_USER_EMAIL "$name" "$system/sw/bin/bash" -c '

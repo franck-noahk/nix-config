@@ -29,6 +29,12 @@
           config.allowUnfree = true;
         };
       };
+
+      # The same machine, minus the parts that need real hardware. CI builds
+      # these and boots them in containers (.circleci/config.yml).
+      asContainer = machine: machine.extendModules {
+        modules = [ ./hosts/container.nix ];
+      };
     in
     {
       nixosConfigurations.xps = nixpkgs.lib.nixosSystem {
@@ -72,10 +78,19 @@
         ];
       };
 
-      # The same machine, minus the parts that need real hardware. CI builds
-      # this and boots it in a container (.circleci/config.yml).
-      nixosConfigurations.xps-container = self.nixosConfigurations.xps.extendModules {
-        modules = [ ./hosts/container.nix ];
+      # Not installed anywhere yet. See hosts/gaming-desktop/configuration.nix.
+      nixosConfigurations.gaming-desktop = nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/gaming-desktop/hardware-configuration.nix
+          ./hosts/gaming-desktop/configuration.nix
+          ./modules/desktop.nix
+          ./modules/gaming.nix
+        ];
       };
+
+      nixosConfigurations.xps-container = asContainer self.nixosConfigurations.xps;
+      nixosConfigurations.gaming-desktop-container = asContainer self.nixosConfigurations.gaming-desktop;
     };
 }

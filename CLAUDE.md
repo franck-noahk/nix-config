@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-A single-machine NixOS 26.05 flake (`nixosConfigurations.xps`, x86_64-linux, user `liam`) with home-manager built in as a NixOS module. On the target machine the repo lives at `~/nixos`, and some config depends on that path (see Dotfiles).
+A NixOS 26.05 flake for one real machine (`nixosConfigurations.xps`, x86_64-linux, user `liam`) with home-manager built in as a NixOS module. `gaming-desktop` is a second config that only CI uses so far. On the target machine the repo lives at `~/nixos`, and some config depends on that path (see Dotfiles).
 
 ## Commands
 
@@ -24,7 +24,8 @@ nixpkgs-fmt <file>                               # formatter installed by module
 ## Architecture
 
 - `flake.nix` holds the module list. A new file in `modules/` does nothing until it is added there. `modules/nvidia.nix` is deliberately commented out (discrete-GPU models only, and its bus IDs are placeholders).
-- `hosts/common.nix` is for config shared across hosts, and is imported by `hosts/xps/configuration.nix` rather than by the flake.
+- `hosts/common.nix` is for config shared across desktops (boot, user, Nix settings, audio, firewall), and is imported by each `hosts/<name>/configuration.nix` rather than by the flake. Laptop-only settings belong in `hosts/xps/configuration.nix`.
+- `hosts/gaming-desktop/` loads only `common.nix`, `desktop.nix` and `gaming.nix`, with no home-manager. Its `hardware-configuration.nix` is a placeholder.
 - `hosts/xps/hardware-configuration.nix` is generated. Put manual hardware or mount config in `configuration.nix`, as the `/mnt/data` mount does.
 - `home/liam.nix` is the user environment: shell, git, terminal, GTK theme, and dotfile links.
 
@@ -40,9 +41,10 @@ GNOME (`modules/desktop.nix`) and Hyprland (`modules/hyprland.nix`) are both ins
 
 ## CI
 
-`.circleci/config.yml` evaluates `xps`, then builds `nixosConfigurations.xps-container` and boots it in Docker with `.circleci/boot-container.sh`, which fails if any systemd unit fails.
+`.circleci/config.yml` runs one job per machine (`xps`, `gaming-desktop`). Each evaluates the machine, then builds `nixosConfigurations.<machine>-container` and boots it in Docker with `.circleci/boot-container.sh`, which fails if any systemd unit fails or a listed program is missing.
 
-- `xps-container` is the full `xps` config plus `hosts/container.nix`, so new modules are covered automatically. If a new service needs real hardware and fails in the container, disable it in `hosts/container.nix`, not in the module.
+- Each `-container` output is the machine's full config plus `hosts/container.nix`, so new modules are covered automatically. If a new service needs real hardware and fails in the container, disable it in `hosts/container.nix`, not in the module.
+- To test another machine, add it and its `asContainer` output to `flake.nix`, then add a `test-machine` entry to the workflow.
 - `displaylink` is replaced with an empty package there, because its EULA-gated zip can't be downloaded in CI. The real `xps` closure is therefore evaluated but never fully built.
 - The git email is not in the repo, because the GitHub mirror is public. `home/liam.nix` includes the untracked `~/.config/git/identity`; the boot test writes that file from the CircleCI project variable `GIT_USER_EMAIL` (a placeholder if unset) and checks that git reads it. Don't pass the email through Nix: that would put it in the world-readable store.
 - CircleCI has no Gitea integration, so it runs from a mirror on a supported host, not from the Gitea `origin`.

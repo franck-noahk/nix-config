@@ -1,10 +1,17 @@
 version: 2.1
 
-# Checks that the laptop's config evaluates, then builds the same config as a
-# container (hosts/container.nix) and boots it.
+# For each machine: checks that its config evaluates, then builds the same
+# config as a container (hosts/container.nix) and boots it. Each machine gets
+# its own job, which only fetches what that machine uses.
 
 jobs:
-  nixos-container:
+  test-machine:
+    parameters:
+      machine:
+        type: string
+      programs:
+        description: Programs that must be installed, separated by spaces.
+        type: string
     # A VM rather than a Docker executor: booting systemd in a container needs
     # --privileged, and the build needs about 25 GB of disk.
     machine:
@@ -25,17 +32,24 @@ jobs:
             sh /tmp/install-nix --daemon --yes --nix-extra-conf-file /tmp/nix-extra.conf
             echo '. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' >> "$BASH_ENV"
       - run:
-          name: Evaluate the laptop config
-          command: nix eval --raw .#nixosConfigurations.xps.config.system.build.toplevel.drvPath
+          name: Evaluate the config
+          command: nix eval --raw .#nixosConfigurations.<< parameters.machine >>.config.system.build.toplevel.drvPath
       - run:
           name: Build the container
-          command: nix build -L .#nixosConfigurations.xps-container.config.system.build.toplevel
+          command: nix build -L .#nixosConfigurations.<< parameters.machine >>-container.config.system.build.toplevel
           no_output_timeout: 30m
       - run:
           name: Boot the container
-          command: .circleci/boot-container.sh "$(readlink -f result)"
+          command: .circleci/boot-container.sh "$(readlink -f result)" << parameters.programs >>
 
 workflows:
   check:
     jobs:
-      - nixos-container
+      - test-machine:
+          name: xps
+          machine: xps
+          programs: Hyprland dotnet steam
+      - test-machine:
+          name: gaming-desktop
+          machine: gaming-desktop
+          programs: steam gamemoderun mangohud

@@ -1,14 +1,15 @@
 { lib, ... }:
 
-# The XPS config adjusted to boot in a container, for CI. flake.nix layers this
-# on top of the full `xps` module list as `nixosConfigurations.xps-container`,
-# so whatever you add to the laptop gets built here too.
+# Adjusts a machine's config to boot in a container, for CI. flake.nix layers
+# this on top of each machine's full module list as
+# `nixosConfigurations.<machine>-container`, so whatever you add to a machine
+# gets built here too.
 {
   # No kernel, bootloader or initrd: the container host provides the kernel.
   boot.isContainer = true;
   boot.loader.systemd-boot.enable = lib.mkForce false;
 
-  # The laptop's disks don't exist here.
+  # The machine's disks don't exist here.
   fileSystems = lib.mkForce { };
   swapDevices = lib.mkForce [ ];
 
@@ -20,7 +21,7 @@
   environment.etc.hostname.enable = false;
   networking.resolvconf.enable = lib.mkForce false;
 
-  # These need laptop hardware: a Wi-Fi radio, and the keyboard, which keyd
+  # These need real hardware: a Wi-Fi radio, and the keyboard, which keyd
   # would grab from the host if you ran the container on a real desktop.
   systemd.services.wpa_supplicant.enable = lib.mkForce false;
   services.keyd.enable = lib.mkForce false;
