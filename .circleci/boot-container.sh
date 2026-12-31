@@ -7,12 +7,20 @@
 # need to pack 20+ GB into an image first. home-manager's activation runs Nix, so
 # the container also gets a throwaway writable layer over the store and a Nix
 # database listing the closure. STORE_MOUNT overrides the store mount.
+#
+# GIT_USER_EMAIL is written to liam's git identity file, as you would do on the
+# laptop, and git must then report it. Its value is never printed.
 set -euo pipefail
 
 system=$1
 store_mount=${STORE_MOUNT:-type=bind,source=/nix/store,target=/nix/store,readonly}
 name=nixos-boot-test-$$
 registration=$(mktemp)
+if [ -z "${GIT_USER_EMAIL:-}" ]; then
+  echo "GIT_USER_EMAIL is not set, using a placeholder"
+  GIT_USER_EMAIL=ci@example.invalid
+fi
+export GIT_USER_EMAIL
 
 in_container() { docker exec "$name" "$system/sw/bin/$1" "${@:2}"; }
 
@@ -80,3 +88,14 @@ if [ "$state" != running ]; then
 fi
 
 echo "OK: $(basename "$system") booted with no failed units"
+
+# shellcheck disable=SC2016
+docker exec -u liam -e HOME=/home/liam -e GIT_USER_EMAIL "$name" "$system/sw/bin/bash" -c '
+  set -e
+  PATH=$1/sw/bin
+  cd
+  git config --file ~/.config/git/identity user.email "$GIT_USER_EMAIL"
+  [ "$(git config user.email)" = "$GIT_USER_EMAIL" ]
+' identity "$system" || fail "git does not pick up the injected email"
+
+echo "OK: git uses the injected email"

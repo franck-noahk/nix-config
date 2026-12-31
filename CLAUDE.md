@@ -44,6 +44,7 @@ GNOME (`modules/desktop.nix`) and Hyprland (`modules/hyprland.nix`) are both ins
 
 - `xps-container` is the full `xps` config plus `hosts/container.nix`, so new modules are covered automatically. If a new service needs real hardware and fails in the container, disable it in `hosts/container.nix`, not in the module.
 - `displaylink` is replaced with an empty package there, because its EULA-gated zip can't be downloaded in CI. The real `xps` closure is therefore evaluated but never fully built.
+- The git email is not in the repo, because the GitHub mirror is public. `home/liam.nix` includes the untracked `~/.config/git/identity`; the boot test writes that file from the CircleCI project variable `GIT_USER_EMAIL` (a placeholder if unset) and checks that git reads it. Don't pass the email through Nix: that would put it in the world-readable store.
 - CircleCI has no Gitea integration, so it runs from a mirror on a supported host, not from the Gitea `origin`.
 
 ## Dotfiles and theming

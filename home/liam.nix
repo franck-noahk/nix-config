@@ -13,9 +13,13 @@
   programs.git = {
     enable = true;
     userName = "Liam";
-    userEmail = "liam@example.invalid";
+    # The email stays out of this repo, which is mirrored publicly. Set it once
+    # per machine (git skips the include while the file is missing):
+    #   git config --file ~/.config/git/identity user.email you@example.com
+    includes = [{ path = "~/.config/git/identity"; }];
     delta.enable = true;
     extraConfig = {
+      user.useConfigOnly = true; # no email set: refuse to commit, don't guess one
       init.defaultBranch = "main";
       pull.rebase = true;
       push.autoSetupRemote = true;
