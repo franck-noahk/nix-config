@@ -71,5 +71,11 @@
           }
         ];
       };
+
+      # The same machine, minus the parts that need real hardware. CI builds
+      # this and boots it in a container (.circleci/config.yml).
+      nixosConfigurations.xps-container = self.nixosConfigurations.xps.extendModules {
+        modules = [ ./hosts/container.nix ];
+      };
     };
 }

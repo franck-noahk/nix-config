@@ -16,7 +16,7 @@ sudo nixos-rebuild switch --rollback             # undo
 nixpkgs-fmt <file>                               # formatter installed by modules/dev.nix
 ```
 
-- Always `test` before `switch`. There is no test suite or CI; a successful `test` rebuild is the check.
+- Always `test` before `switch`. There is no test suite; a successful `test` rebuild is the check. CI (below) covers evaluation, building, and a container boot, but not hardware or the desktop session.
 - With Nix available but no NixOS, this evaluates the config without building it: `nix eval .#nixosConfigurations.xps.config.system.build.toplevel.drvPath`
 - Flakes only see git-tracked files, so `git add` new files before rebuilding.
 - home-manager has no separate `home-manager switch` step; it activates with the system rebuild.
@@ -37,6 +37,14 @@ Package sources:
 Only .NET and a few general tools are installed system-wide. Other project toolchains belong in per-project `nix develop` shells loaded by direnv.
 
 GNOME (`modules/desktop.nix`) and Hyprland (`modules/hyprland.nix`) are both installed and chosen at the GDM login; GNOME is the fallback session. The modules interact: Teams screen sharing in `school.nix` relies on the portal and Wayland settings in `hyprland.nix`.
+
+## CI
+
+`.circleci/config.yml` evaluates `xps`, then builds `nixosConfigurations.xps-container` and boots it in Docker with `.circleci/boot-container.sh`, which fails if any systemd unit fails.
+
+- `xps-container` is the full `xps` config plus `hosts/container.nix`, so new modules are covered automatically. If a new service needs real hardware and fails in the container, disable it in `hosts/container.nix`, not in the module.
+- `displaylink` is replaced with an empty package there, because its EULA-gated zip can't be downloaded in CI. The real `xps` closure is therefore evaluated but never fully built.
+- CircleCI has no Gitea integration, so it runs from a mirror on a supported host, not from the Gitea `origin`.
 
 ## Dotfiles and theming
 

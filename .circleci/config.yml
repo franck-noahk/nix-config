@@ -1,0 +1,41 @@
+version: 2.1
+
+# Checks that the laptop's config evaluates, then builds the same config as a
+# container (hosts/container.nix) and boots it.
+
+jobs:
+  nixos-container:
+    # A VM rather than a Docker executor: booting systemd in a container needs
+    # --privileged, and the build needs about 25 GB of disk.
+    machine:
+      image: ubuntu-2404:current
+    resource_class: large
+    steps:
+      - checkout
+      - run:
+          name: Install Nix
+          command: |
+            # Same extra binary cache as modules/dev.nix.
+            cat > /tmp/nix-extra.conf \<<'CONF'
+            experimental-features = nix-command flakes
+            extra-substituters = https://cache.numtide.com
+            extra-trusted-public-keys = niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=
+            CONF
+            curl -fsSL --retry 3 -o /tmp/install-nix https://releases.nixos.org/nix/nix-2.36.1/install
+            sh /tmp/install-nix --daemon --yes --nix-extra-conf-file /tmp/nix-extra.conf
+            echo '. /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh' >> "$BASH_ENV"
+      - run:
+          name: Evaluate the laptop config
+          command: nix eval --raw .#nixosConfigurations.xps.config.system.build.toplevel.drvPath
+      - run:
+          name: Build the container
+          command: nix build -L .#nixosConfigurations.xps-container.config.system.build.toplevel
+          no_output_timeout: 30m
+      - run:
+          name: Boot the container
+          command: .circleci/boot-container.sh "$(readlink -f result)"
+
+workflows:
+  check:
+    jobs:
+      - nixos-container
