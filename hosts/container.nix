@@ -26,6 +26,10 @@
   systemd.services.wpa_supplicant.enable = lib.mkForce false;
   services.keyd.enable = lib.mkForce false;
 
+  # NetworkManager ignores Docker's virtual network card, so waiting for it to
+  # come online (which Tailscale asks for) always times out and fails.
+  systemd.services.NetworkManager-wait-online.enable = lib.mkForce false;
+
   # The DisplayLink zip sits behind a EULA and has to be added to the Nix store
   # by hand, so CI cannot download it. Leave that driver out.
   services.xserver.videoDrivers = lib.mkForce [ "modesetting" ];
