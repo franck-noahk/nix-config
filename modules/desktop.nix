@@ -7,12 +7,12 @@
   services.xserver.enable = true;
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
-  services.xserver.libinput.enable = true;
+  services.libinput.enable = true;
 
   # Optional fine-tuning:
-  services.xserver.libinput.touchpad.tapping = false;
-  services.xserver.libinput.touchpad.naturalScrolling = false;
-  services.xserver.libinput.touchpad.middleEmulation = false;
+  services.libinput.touchpad.tapping = false;
+  services.libinput.touchpad.naturalScrolling = false;
+  services.libinput.touchpad.middleEmulation = false;
 
 
   # Keyd to swap caps lock & esc no matter the desktop env. 

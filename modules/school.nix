@@ -37,7 +37,10 @@
 
     (texlive.combine { inherit (texlive) scheme-medium; })
     texlab
-    zotero
+    # Disabled for 26.11: nixpkgs' Zotero 10 bundles end-of-life Firefox ESR 140,
+    # so it is marked insecure. Re-enable once nixpkgs has Zotero 11
+    # (https://github.com/NixOS/nixpkgs/issues/605887).
+    # zotero
     zathura
     graphviz
   ];

@@ -1,15 +1,15 @@
 {
-  description = "Liam's XPS — NixOS 26.05. Your machine, as a git repo.";
+  description = "Liam's XPS — NixOS 26.11. Your machine, as a git repo.";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     llm-agents.url = "github:numtide/llm-agents.nix";
 
-    # Unstable, available as pkgs-unstable for things you want fresher than 26.05.
+    # Unstable, available as pkgs-unstable for things you want fresher than 26.11.
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

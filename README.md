@@ -7,7 +7,7 @@ in git, and the laptop becomes a thing you can diff, revert, and re-create.
 
 ## First install (Day 1–2)
 
-1. Boot the NixOS 26.05 minimal or GNOME ISO. Run the graphical installer, pick
+1. Boot the NixOS 26.11 minimal or GNOME ISO. Run the graphical installer, pick
    GNOME, **enable disk encryption**, create user `noah`.
 2. Reboot into the installed system. Connect WiFi.
 3. Get this repo onto the machine:
