@@ -27,11 +27,8 @@
     };
   };
 
-  # XPS panels are HiDPI. GNOME's fractional scaling is behind a flag.
-  services.desktopManager.gnome.extraGSettingsOverrides = ''
-    [org.gnome.mutter]
-    experimental-features=['scale-monitor-framebuffer']
-  '';
+  # Fractional scaling for the HiDPI XPS panel needs no setting here: GNOME 51
+  # has it on by default and dropped the old experimental-features key.
 
   # Strip the GNOME bundle down to things you'd actually open.
   environment.gnome.excludePackages = with pkgs; [
