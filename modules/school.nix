@@ -26,6 +26,7 @@
 #     PDFs/citations, exports BibTeX straight into LaTeX.
 #   - zathura: vim-keys PDF reader for readings, fits the tiling/
 #     keyboard-driven setup better than a mouse-driven GUI reader.
+#   - anki: spaced-repetition flashcards.
 #   - graphviz: for algorithms/systems diagrams you can version in git.
 {
   environment.systemPackages = with pkgs; [
@@ -46,6 +47,7 @@
     # (https://github.com/NixOS/nixpkgs/issues/605887).
     # zotero
     zathura
+    anki
     graphviz
   ];
 }

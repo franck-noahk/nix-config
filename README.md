@@ -64,6 +64,7 @@ You will. That's fine — this is the whole reason you chose NixOS.
 | `modules/dev.nix` | .NET, containers, nix-ld, direnv, Postgres, CLI kit |
 | `modules/gaming.nix` | Steam + Proton, deliberately minimal |
 | `modules/nvidia.nix` | Only for XPS 15/16 with discrete GPU |
+| `templates/` | Starter dev shells for new projects. See [the guide](docs/project-templates.md) |
 | `home/noah.nix` | Shell, git, tmux, prompt, aliases |
 
 ## Deliberate omissions

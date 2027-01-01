@@ -35,7 +35,7 @@ Package sources:
 - `pkgs.unstable.<name>`: nixpkgs-unstable, through an overlay in `flake.nix`.
 - `inputs.llm-agents.packages.<system>`: AI CLIs (claude-code, codex, etc.), used in `modules/dev.nix` with numtide's binary cache. The input intentionally has no `nixpkgs.follows`; adding one would change the builds and miss that cache.
 
-Only .NET and a few general tools are installed system-wide. Other project toolchains belong in per-project `nix develop` shells loaded by direnv.
+Only .NET and a few general tools are installed system-wide. Other project toolchains belong in per-project `nix develop` shells loaded by direnv. `templates/` holds starters for those, exposed as the flake's `templates` output; `docs/project-templates.md` is the user guide, so keep the two in step. Each template pins its own nixpkgs release, which needs bumping along with the system's.
 
 GNOME (`modules/desktop.nix`) and Hyprland (`modules/hyprland.nix`) are both installed and chosen at the GDM login; GNOME is the fallback session. The modules interact: Teams screen sharing in `school.nix` relies on the portal and Wayland settings in `hyprland.nix`.
 

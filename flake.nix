@@ -37,6 +37,15 @@
       };
     in
     {
+      # Starter dev shells: `nix flake init -t ~/nixos#rust`. How to use and add
+      # them: docs/project-templates.md.
+      templates = {
+        dotnet = { path = ./templates/dotnet; description = ".NET 10 SDK"; };
+        go = { path = ./templates/go; description = "Go, gopls, delve"; };
+        python = { path = ./templates/python; description = "Python 3, uv, ruff"; };
+        rust = { path = ./templates/rust; description = "Rust with clippy and rust-analyzer"; };
+      };
+
       nixosConfigurations.xps = nixpkgs.lib.nixosSystem {
         inherit system;
         specialArgs = { inherit inputs; };

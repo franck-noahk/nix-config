@@ -48,7 +48,7 @@ workflows:
       - test-machine:
           name: xps
           machine: xps
-          programs: Hyprland dotnet steam
+          programs: Hyprland dotnet steam anki
       - test-machine:
           name: gaming-desktop
           machine: gaming-desktop

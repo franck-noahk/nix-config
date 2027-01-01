@@ -57,6 +57,7 @@
       diffgen = "nvd diff /run/current-system /nix/var/nix/profiles/system";
       search = "nix search nixpkgs";
       shell = "nix shell nixpkgs#";
+      newproj = "nix flake init -t ~/nixos#"; # see docs/project-templates.md
       gc = "sudo nix-collect-garbage --delete-older-than 21d";
 
       # everyday
