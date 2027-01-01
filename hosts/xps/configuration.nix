@@ -32,10 +32,10 @@
   # Remote access to your work laptop (RDP client side)
   # ---------------------------------------------------------------------------
   environment.systemPackages = with pkgs; [
-    freerdp        # `xfreerdp3 /v:host /u:user /dynamic-resolution /sound`
-    remmina        # GUI wrapper if you want one
-    tailscale 
-    pkgs.displaylink 
+    freerdp # `xfreerdp3 /v:host /u:user /dynamic-resolution /sound`
+    remmina # GUI wrapper if you want one
+    tailscale
+    pkgs.displaylink
   ];
   services.tailscale.enable = true;
 

@@ -15,7 +15,7 @@
   programs.gamemode.enable = true;
 
   environment.systemPackages = with pkgs; [
-    mangohud        # overlay: MANGOHUD=1 %command%
+    mangohud # overlay: MANGOHUD=1 %command%
     discord
     protonup-qt
     lutris

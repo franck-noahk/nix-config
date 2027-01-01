@@ -17,12 +17,12 @@
 
   # Keyd to swap caps lock & esc no matter the desktop env. 
   services.keyd = {
-  enable = true;
-  keyboards.default = {
-    ids = [ "*" ];
-    settings.main = {
-      capslock = "esc";
-      esc = "capslock";
+    enable = true;
+    keyboards.default = {
+      ids = [ "*" ];
+      settings.main = {
+        capslock = "esc";
+        esc = "capslock";
       };
     };
   };
@@ -35,8 +35,14 @@
 
   # Strip the GNOME bundle down to things you'd actually open.
   environment.gnome.excludePackages = with pkgs; [
-    gnome-tour gnome-maps gnome-music gnome-contacts
-    epiphany geary totem yelp
+    gnome-tour
+    gnome-maps
+    gnome-music
+    gnome-contacts
+    epiphany
+    geary
+    totem
+    yelp
   ];
 
   environment.systemPackages = with pkgs; [
@@ -49,7 +55,7 @@
     nerd-fonts.jetbrains-mono
     nerd-fonts.fira-code
     noto-fonts
-    noto-fonts-cjk-sans     # you're studying Japanese; you'll want this
+    noto-fonts-cjk-sans # you're studying Japanese; you'll want this
     noto-fonts-color-emoji
   ];
 

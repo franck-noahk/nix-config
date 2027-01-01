@@ -49,7 +49,7 @@
   # ---------------------------------------------------------------------------
   # Desktop essentials
   # ---------------------------------------------------------------------------
-  services.fwupd.enable = true;          # firmware updates: `fwupdmgr update`
+  services.fwupd.enable = true; # firmware updates: `fwupdmgr update`
   services.printing.enable = true;
   services.avahi = { enable = true; nssmdns4 = true; openFirewall = true; };
   hardware.bluetooth.enable = true;

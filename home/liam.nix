@@ -43,22 +43,22 @@
     enable = true;
     shellAbbrs = {
       # NixOS muscle memory — type these until they're automatic.
-      rebuild  = "sudo nixos-rebuild switch --flake ~/nixos#xps";
+      rebuild = "sudo nixos-rebuild switch --flake ~/nixos#xps";
       trybuild = "sudo nixos-rebuild test --flake ~/nixos#xps";
-      dryrun   = "nixos-rebuild dry-activate --flake ~/nixos#xps";
+      dryrun = "nixos-rebuild dry-activate --flake ~/nixos#xps";
       rollback = "sudo nixos-rebuild switch --rollback";
-      gens     = "nixos-rebuild list-generations";
-      diffgen  = "nvd diff /run/current-system /nix/var/nix/profiles/system";
-      search   = "nix search nixpkgs";
-      shell    = "nix shell nixpkgs#";
-      gc       = "sudo nix-collect-garbage --delete-older-than 21d";
+      gens = "nixos-rebuild list-generations";
+      diffgen = "nvd diff /run/current-system /nix/var/nix/profiles/system";
+      search = "nix search nixpkgs";
+      shell = "nix shell nixpkgs#";
+      gc = "sudo nix-collect-garbage --delete-older-than 21d";
 
       # everyday
       ll = "eza -lah --git --group-directories-first";
       lt = "eza --tree --level=2";
-      g  = "git";
+      g = "git";
       lg = "lazygit";
-      xx  = "clear";
+      xx = "clear";
     };
     interactiveShellInit = ''
       set -g fish_greeting
@@ -253,19 +253,19 @@
   # — never overwrites a file that already exists, so this doesn't fight
   # theme-switch.sh's live rewrites on every machine after the first.
   home.activation.hyprpaperDefault = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    HYPRPAPER_CONF="${config.home.homeDirectory}/.config/hypr/hyprpaper.conf"
-    if [ ! -e "$HYPRPAPER_CONF" ]; then
-      mkdir -p "$(dirname "$HYPRPAPER_CONF")"
-      cat > "$HYPRPAPER_CONF" <<EOF
-splash = 0
+        HYPRPAPER_CONF="${config.home.homeDirectory}/.config/hypr/hyprpaper.conf"
+        if [ ! -e "$HYPRPAPER_CONF" ]; then
+          mkdir -p "$(dirname "$HYPRPAPER_CONF")"
+          cat > "$HYPRPAPER_CONF" <<EOF
+    splash = 0
 
-wallpaper {
-  monitor = eDP-1
-  path = ${config.home.homeDirectory}/.config/waybar/themes/catppuccin/backgrounds/1-totoro.webp
-  fit_mode = cover
-}
-EOF
-    fi
+    wallpaper {
+      monitor = eDP-1
+      path = ${config.home.homeDirectory}/.config/waybar/themes/catppuccin/backgrounds/1-totoro.webp
+      fit_mode = cover
+    }
+    EOF
+        fi
   '';
 
   # ---------------------------------------------------------------------------

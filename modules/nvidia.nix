@@ -10,15 +10,15 @@
   hardware.nvidia = {
     modesetting.enable = true;
     powerManagement.enable = true;
-    powerManagement.finegrained = true;   # needed for PRIME offload
-    open = true;                          # open kernel modules; Turing+ only
+    powerManagement.finegrained = true; # needed for PRIME offload
+    open = true; # open kernel modules; Turing+ only
     nvidiaSettings = true;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
 
     prime = {
       offload = {
         enable = true;
-        enableOffloadCmd = true;   # gives you `nvidia-offload <cmd>`
+        enableOffloadCmd = true; # gives you `nvidia-offload <cmd>`
       };
       # CHALLENGE: these two are WRONG for your machine. Find the real values:
       #   lspci | grep -Ei 'vga|3d'

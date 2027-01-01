@@ -25,7 +25,7 @@
     zlib
     openssl
     icu
-    krb5          # .NET needs this for Kerberos/Integrated Security to MSSQL
+    krb5 # .NET needs this for Kerberos/Integrated Security to MSSQL
     libgdiplus
     fontconfig
     curl
@@ -40,8 +40,8 @@
   # ---------------------------------------------------------------------------
   environment.systemPackages = (with pkgs; [
     (with dotnetCorePackages; combinePackages [
-      sdk_10_0        # LTS, Nov 2025
-      sdk_8_0         # for older customer solutions
+      sdk_10_0 # LTS, Nov 2025
+      sdk_8_0 # for older customer solutions
       # If sdk_10_0 fails to evaluate on your nixpkgs pin, try `dotnet-sdk_10`
       # or drop to sdk_9_0 and file it in FAILLOG.md.
     ])
@@ -50,27 +50,27 @@
     go
 
     # --- databases you talk to -----------------------------------------------
-    postgresql_17            # client tools: psql, pg_dump
+    postgresql_17 # client tools: psql, pg_dump
     # MSSQL CLI (the Go rewrite). If this attribute is missing on your pin,
     # `nix search nixpkgs sqlcmd` and adjust — nixpkgs has renamed it before.
     unstable.sqlcmd
 
     # --- containers ----------------------------------------------------------
     podman-compose
-    dive                     # inspect image layers
+    dive # inspect image layers
     skopeo
 
     # --- editors / terminal --------------------------------------------------
     neovim
-    gnumake                  # Neovim config needs
+    gnumake # Neovim config needs
     gcc
     python3
     tree-sitter
 
-    vscode-fhs               # the -fhs variant. Plain `vscode` fights nix-ld.
+    vscode-fhs # the -fhs variant. Plain `vscode` fights nix-ld.
     helix
     ghostty
-    lazygit                  # you already use it
+    lazygit # you already use it
     git
     gh
     delta
@@ -84,7 +84,7 @@
     zoxide
     btop
     tmux
-    just                     # command runner; the divert repo uses it
+    just # command runner; the divert repo uses it
 
     # --- network / protocol work (your SATO/Status5 world) -------------------
     socat
@@ -97,11 +97,11 @@
 
     # --- nix tooling ---------------------------------------------------------
     nixpkgs-fmt
-    nixd                     # nix language server
-    nix-tree                 # explore closures: "why is my system 12GB?"
-    nvd                      # diff two generations
-    nh                       # friendlier nixos-rebuild wrapper
-  ]) 
+    nixd # nix language server
+    nix-tree # explore closures: "why is my system 12GB?"
+    nvd # diff two generations
+    nh # friendlier nixos-rebuild wrapper
+  ])
   ++ (with inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}; [
     claude-code
     codex
