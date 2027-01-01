@@ -51,7 +51,7 @@ GNOME (`modules/desktop.nix`) and Hyprland (`modules/hyprland.nix`) are both ins
 
 ## Dotfiles and theming
 
-`home/dotfiles/{waybar,wofi,mako}` and `hypr/hyprland.conf` are linked into `~/.config` with `mkOutOfStoreSymlink`, pointing at `~/nixos/home/dotfiles/...`. Edits to them are live without a rebuild (the app may need a reload), and they are not covered by a NixOS rollback.
+`home/dotfiles/{waybar,wofi,mako}` and `hypr/hyprland.lua` are linked into `~/.config` with `mkOutOfStoreSymlink`, pointing at `~/nixos/home/dotfiles/...`. Edits to them are live without a rebuild (the app may need a reload), and they are not covered by a NixOS rollback.
 
 Theme switching works through a chain of symlinks:
 
@@ -61,7 +61,9 @@ Theme switching works through a chain of symlinks:
 - To add a theme, create `themes/<slug>/` with a `colors.css` that defines the same color names as the others, plus `backgrounds/`. The picker finds it automatically. The scripts read only `colors.css`; `colors.toml` is the source palette, and its generator is not in this repo.
 - `~/.config/hypr/hyprpaper.conf` is deliberately untracked because `theme-switch.sh` rewrites it. `home/liam.nix` only seeds it when it is missing.
 
-`waybar/scripts/keybind-help.sh` builds the keybind cheatsheet by parsing `hyprland.conf`, so new binds need no separate documentation, but they must stay in the `bind = MODS, KEY, dispatcher, args` form.
+`hypr/hyprland.lua` is Lua because Hyprland 0.57 dropped the old `hyprland.conf` format; `hyprctl dispatch` takes Lua too, e.g. `hyprctl dispatch 'hl.dsp.exit()'`. Check edits with `Hyprland --verify-config -c <file>`.
+
+`waybar/scripts/keybind-help.sh` builds the keybind cheatsheet from `hyprctl binds -j`, so new binds need no separate documentation, but each needs a `description` (the `bind` helper in `hyprland.lua` takes it as its second argument).
 
 ## README caveats
 

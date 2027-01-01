@@ -67,8 +67,6 @@ if [[ -n "$WALLPAPER" ]]; then
     # (e.g. a monitor query hiccup) must never abort the rest of the script,
     # which is what silently skipped the live wallpaper swap before.
     if command -v hyprctl >/dev/null 2>&1; then
-        hyprctl hyprpaper preload "$WALLPAPER" >/dev/null 2>&1
-
         MONITORS=$(hyprctl monitors -j 2>/dev/null | python3 -c '
 import json, sys
 try:
@@ -84,8 +82,6 @@ for m in mons:
             [[ -z "$MON" ]] && continue
             hyprctl hyprpaper wallpaper "$MON,$WALLPAPER" >/dev/null 2>&1
         done <<< "$MONITORS"
-
-        hyprctl hyprpaper unload unused >/dev/null 2>&1
     fi
 fi
 

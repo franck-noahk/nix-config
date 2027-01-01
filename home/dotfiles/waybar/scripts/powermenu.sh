@@ -8,7 +8,7 @@ selected=$(echo -e "$entries" | wofi --dmenu --insensitive --prompt "Power" --wi
 case "$selected" in
     *Lock*) hyprlock ;;
     *Suspend*) systemctl suspend ;;
-    *"Log Out"*) hyprctl dispatch exit ;;
+    *"Log Out"*) hyprctl dispatch 'hl.dsp.exit()' ;;
     *Restart*) systemctl reboot ;;
     *Shutdown*) systemctl poweroff ;;
 esac

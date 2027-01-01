@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Adjust volume/mute via wpctl, then pop a mako toast with a progress bar
-# showing the new level. Bound to the FN+F1/F2/F3 audio keys in hyprland.conf.
+# showing the new level. Bound to the FN+F1/F2/F3 audio keys in hyprland.lua.
 
 set -euo pipefail
 

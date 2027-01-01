@@ -230,7 +230,7 @@
   home.file."src/.keep".text = "";
 
   # ---------------------------------------------------------------------------
-  # Hyprland desktop theming — waybar, wofi, hyprland.conf.
+  # Hyprland desktop theming — waybar, wofi, hyprland.lua.
   #
   # These are riced by hand often enough that round-tripping every tweak
   # through a rebuild would be painful, so they're declared as out-of-store
@@ -246,8 +246,8 @@
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/home/dotfiles/waybar";
   xdg.configFile."wofi".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/home/dotfiles/wofi";
-  xdg.configFile."hypr/hyprland.conf".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/home/dotfiles/hypr/hyprland.conf";
+  xdg.configFile."hypr/hyprland.lua".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/home/dotfiles/hypr/hyprland.lua";
   xdg.configFile."mako".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nixos/home/dotfiles/mako";
 
