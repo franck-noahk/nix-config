@@ -30,7 +30,9 @@
         lg = "log --oneline --graph --decorate --all -20";
         undo = "reset --soft HEAD~1";
         a = "add";
-        cat = "bat";
+        # "!" runs a shell command; without it git looks for `git bat`. Git starts
+        # it at the top of the repo, so go back to the current directory first.
+        cat = "!cd \"\${GIT_PREFIX:-.}\" && bat";
       };
     };
   };
@@ -75,6 +77,9 @@
       bind \ch 'herdr-sessionizer; commandline -f repaint'
     '';
   };
+
+  # Where `dotnet tool install --global` puts its commands.
+  home.sessionPath = [ "$HOME/.dotnet/tools" ];
 
   programs.starship = {
     enable = true;

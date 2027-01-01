@@ -41,7 +41,7 @@
   users.users.liam = {
     isNormalUser = true;
     description = "Liam";
-    extraGroups = [ "wheel" "networkmanager" "video" "audio" "docker" "dialout" ];
+    extraGroups = [ "wheel" "networkmanager" "video" "audio" "dialout" ];
     shell = pkgs.fish;
   };
   programs.fish.enable = true;

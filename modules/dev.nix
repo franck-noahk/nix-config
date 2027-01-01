@@ -1,5 +1,13 @@
 { config, pkgs, inputs, lib, ... }:
 
+let
+  dotnet = with pkgs.dotnetCorePackages; combinePackages [
+    sdk_10_0 # LTS, Nov 2025
+    sdk_8_0 # for older customer solutions
+    # If sdk_10_0 fails to evaluate on your nixpkgs pin, try `dotnet-sdk_10`
+    # or drop to sdk_9_0 and file it in FAILLOG.md.
+  ];
+in
 {
 
   # pulling things in from upstream cache so I don't have to rebuild every time
@@ -39,12 +47,7 @@
   # why project-scoped toolchains are the whole point.
   # ---------------------------------------------------------------------------
   environment.systemPackages = (with pkgs; [
-    (with dotnetCorePackages; combinePackages [
-      sdk_10_0 # LTS, Nov 2025
-      sdk_8_0 # for older customer solutions
-      # If sdk_10_0 fails to evaluate on your nixpkgs pin, try `dotnet-sdk_10`
-      # or drop to sdk_9_0 and file it in FAILLOG.md.
-    ])
+    dotnet
 
     # --- Language support
     go
@@ -109,13 +112,12 @@
     herdr
   ]);
 
-  # DOTNET_ROOT so `dotnet` finds its own runtime, and telemetry off.
+  # DOTNET_ROOT is where built apps and global tools look for a runtime. It must
+  # be the combined SDK, or anything targeting .NET 8 fails to start.
   environment.sessionVariables = {
-    DOTNET_ROOT = "${pkgs.dotnetCorePackages.sdk_10_0}/share/dotnet";
+    DOTNET_ROOT = "${dotnet}/share/dotnet";
     DOTNET_CLI_TELEMETRY_OPTOUT = "1";
     DOTNET_NOLOGO = "1";
-    # Keep `dotnet tool install --global` inside $HOME instead of the store.
-    DOTNET_CLI_HOME = "$HOME/.dotnet";
   };
 
   # ---------------------------------------------------------------------------
@@ -131,6 +133,10 @@
     dockerSocket.enable = true;
     defaultNetwork.settings.dns_enabled = true;
   };
+
+  # Lets tools that talk to the Docker socket (Testcontainers, lazydocker) reach
+  # Podman. Like the docker group elsewhere, this is equivalent to root access.
+  users.users.liam.extraGroups = [ "podman" ];
 
   virtualisation.containers.containersConf.settings.network.default_subnet_pools = [
     { base = "172.28.0.0/16"; size = 24; }

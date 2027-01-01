@@ -27,8 +27,6 @@
   services.keyd.enable = lib.mkForce false;
 
   # The DisplayLink zip sits behind a EULA and has to be added to the Nix store
-  # by hand, so CI cannot download it. Swap in an empty package.
-  nixpkgs.overlays = lib.mkAfter [
-    (final: prev: { displaylink = prev.emptyDirectory; })
-  ];
+  # by hand, so CI cannot download it. Leave that driver out.
+  services.xserver.videoDrivers = lib.mkForce [ "modesetting" ];
 }

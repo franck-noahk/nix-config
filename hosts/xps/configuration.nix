@@ -29,13 +29,44 @@
   services.fprintd.enable = true;
 
   # ---------------------------------------------------------------------------
+  # DisplayLink docks and USB monitors. Listing the driver here is what loads the
+  # evdi kernel module and starts the DisplayLink service when a dock is plugged
+  # in; installing the package alone does nothing. "modesetting" keeps the
+  # built-in screen working.
+  #
+  # The download sits behind a EULA. When nixpkgs moves to a new version, the
+  # rebuild stops and prints the `nix-prefetch-url` command to run first.
+  # ---------------------------------------------------------------------------
+  services.xserver.videoDrivers = [ "displaylink" "modesetting" ];
+
+  # evdi 1.15.1 does not compile on Linux 7.4, so add upstream's two fixes. They
+  # are skipped once nixpkgs has a newer evdi; this block can go then.
+  nixpkgs.overlays = [
+    (final: prev: {
+      linuxPackages_latest = prev.linuxPackages_latest.extend (_: kprev: {
+        evdi = kprev.evdi.overrideAttrs (old: {
+          patches = (old.patches or [ ]) ++ lib.optionals (old.version == "1.15.1") [
+            (final.fetchpatch {
+              url = "https://github.com/DisplayLink/evdi/commit/67dfbede6ff8f0fbe92b49344a13d7c3e7bf8714.patch";
+              hash = "sha256-T8aoZS8kUSqdwwRCTMqjAsq1R7B6iA3L2YIzKTwyces=";
+            })
+            (final.fetchpatch {
+              url = "https://github.com/DisplayLink/evdi/commit/51748043f3f884a9eff38f11a7cf90daaa3de755.patch";
+              hash = "sha256-AJDY+fZ5pQ17GQPjQdSdoG7s1e8vqGYZxc6JJcdmMoQ=";
+            })
+          ];
+        });
+      });
+    })
+  ];
+
+  # ---------------------------------------------------------------------------
   # Remote access to your work laptop (RDP client side)
   # ---------------------------------------------------------------------------
   environment.systemPackages = with pkgs; [
     freerdp # `xfreerdp3 /v:host /u:user /dynamic-resolution /sound`
     remmina # GUI wrapper if you want one
     tailscale
-    pkgs.displaylink
   ];
   services.tailscale.enable = true;
 
